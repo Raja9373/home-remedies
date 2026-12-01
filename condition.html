@@ -12,19 +12,36 @@
   <meta property="og:image" content="https://www.homeremediesworld.com/favicon-1024.png" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9048615701580913"
      crossorigin="anonymous"></script>
-  <title>Parampara Detail — HomeRemediesWorld.com</title>
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <title>Traditional Home Remedies — HomeRemediesWorld.com</title>
+  <meta id="robotsMeta" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="keywords" content="gharelu nuskhe, home remedies, natural remedies, ayurveda, kampo, herbal remedy, acupressure point, hast mudra, global remedies" />
-  <meta id="metaDescription" name="description" content="Duniya Ki Parampara, Duniya Ke Liye. Traditional home remedies from 10+ countries." />
-  <meta id="ogTitle" property="og:title" content="Parampara Detail — HomeRemediesWorld.com" />
-  <meta id="ogDescription" property="og:description" content="Duniya Ki Parampara, Duniya Ke Liye. Traditional home remedies from 10+ countries." />
+  <meta id="metaDescription" name="description" content="Explore traditional home remedies from 10+ countries, acupressure points, and yoga mudras on HomeRemediesWorld.com." />
+  <meta id="ogTitle" property="og:title" content="Traditional Home Remedies — HomeRemediesWorld.com" />
+  <meta id="ogDescription" property="og:description" content="Explore traditional home remedies from 10+ countries, acupressure points, and yoga mudras on HomeRemediesWorld.com." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="HomeRemediesWorld.com" />
-  <meta id="ogUrl" property="og:url" content="https://www.homeremediesworld.com/condition.html" />
+  <meta id="ogUrl" property="og:url" content="" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="twitterTitle" name="twitter:title" content="Parampara Detail — HomeRemediesWorld.com" />
-  <meta id="twitterDescription" name="twitter:description" content="Duniya Ki Parampara, Duniya Ke Liye. Traditional home remedies from 10+ countries." />
-  <link id="canonicalTag" rel="canonical" href="https://www.homeremediesworld.com/condition.html" />
+  <meta id="twitterTitle" name="twitter:title" content="Traditional Home Remedies — HomeRemediesWorld.com" />
+  <meta id="twitterDescription" name="twitter:description" content="Explore traditional home remedies from 10+ countries, acupressure points, and yoga mudras on HomeRemediesWorld.com." />
+  <script>
+    (function () {
+      var id = (new URLSearchParams(window.location.search).get('id') || '').trim().toLowerCase();
+      var robotsEl = document.getElementById('robotsMeta');
+      if (!id) {
+        if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
+        return;
+      }
+      var canonical = 'https://www.homeremediesworld.com/condition.html?id=' + encodeURIComponent(id);
+      var link = document.createElement('link');
+      link.id = 'canonicalTag';
+      link.rel = 'canonical';
+      link.href = canonical;
+      document.head.appendChild(link);
+      var ogUrl = document.getElementById('ogUrl');
+      if (ogUrl) ogUrl.setAttribute('content', canonical);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -1186,6 +1203,10 @@
 
       function renderNotFound() {
         document.title = 'Condition Not Found — HomeRemediesWorld.com';
+        const robotsEl = document.getElementById('robotsMeta');
+        if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
+        const canonEl = document.getElementById('canonicalTag');
+        if (canonEl && canonEl.parentNode) canonEl.parentNode.removeChild(canonEl);
         pageRoot.innerHTML =
           '<section class="main-section"><div class="container">' +
             '<div class="red-info-card">' +
@@ -1252,6 +1273,11 @@
                 '<div style="margin-top: 18px;">' +
                   '<button type="button" id="findDoctorBtn" class="doctor-find-btn">Paas Ke Doctor Kaise Dhoondhein</button>' +
                 '</div>' +
+              '</div>' +
+              '<div class="red-info-card">' +
+                '<h2>Medical Safety Overview — ' + escapeHtml(item.english) + ' (' + escapeHtml(item.hindi) + ')</h2>' +
+                '<p style="color: var(--text-grey); margin-bottom: 10px;"><strong>' + escapeHtml(item.english) + '</strong> (' + escapeHtml(item.hindi) + ') falls under our <strong>Medical Emergency / Red Alert</strong> category (' + escapeHtml(item.category) + '). Unlike mild everyday discomforts, serious clinical conditions require prompt diagnosis, laboratory evaluation, and supervised treatment from a licensed physician or hospital emergency department.</p>' +
+                '<p style="color: var(--text-grey);">HomeRemediesWorld.com intentionally does not publish household remedies, herbal preparations, acupressure routines, or yoga mudras as substitutes for medical care in ' + escapeHtml(item.english) + '. Use the warning checklist above to recognize urgent symptoms early and seek qualified clinical care without delay.</p>' +
               '</div>' +
               '<div class="share-print-bar">' +
                 '<button type="button" id="printPageBtn" class="print-btn">🖨️ Print Karo</button>' +
@@ -1361,6 +1387,11 @@
           '</section>' +
           '<section class="main-section">' +
             '<div class="container">' +
+              '<div class="yellow-box" style="margin-top: 0; margin-bottom: 24px; background: #FFFFFF; border: 1px solid rgba(26,122,76,0.16); border-left: 6px solid #1A7A4C;">' +
+                '<div class="yellow-box-title" style="color: #0F5132;">🌍 ' + escapeHtml(item.english) + ' (' + escapeHtml(item.hindi) + ') — Global Traditional Overview</div>' +
+                '<p class="yellow-box-text" style="margin-bottom: 8px;">Discover how households across <strong>' + (item.countries || []).slice(0, 6).map(function (c) { return escapeHtml(c.country); }).join(', ') + '</strong> and other world regions traditionally support comfort for <strong>' + escapeHtml(item.english) + '</strong> (' + escapeHtml(item.hindi) + ') under the <em>' + escapeHtml(item.category) + '</em> wellness category. Across systems like ' + Array.from(new Set((item.countries || []).map(function (c) { return c.parampara; }))).slice(0, 5).map(escapeHtml).join(', ') + ', families have long relied on gentle kitchen preparations such as ' + (item.countries || []).slice(0, 3).map(function (c) { return escapeHtml(c.remedy) + ' (' + escapeHtml(c.country) + ')'; }).join('; ') + '.</p>' +
+                '<p class="yellow-box-text">Compare country-by-country traditions below, review allergy precautions carefully, and explore companion <a href="acupressure.html?id=' + encodeURIComponent(item.id) + '" style="color:#1A7A4C;font-weight:700;">Acupressure Point guidance</a>, <a href="mudra.html?id=' + encodeURIComponent(item.id) + '" style="color:#1A7A4C;font-weight:700;">Hast Mudra techniques</a>, or our <a href="ingredients.html" style="color:#1A7A4C;font-weight:700;">20 Kitchen Ingredients Guide</a>.</p>' +
+              '</div>' +
               '<div class="country-count-bar">' +
                 '<h2 class="section-heading">' + escapeHtml(item.hindi) + ' Me Duniya Kya Leti Hai?</h2>' +
                 '<span class="count-indicator">' + combinedCountries.length + ' / 249 Desh</span>' +
@@ -1427,22 +1458,32 @@
       }
 
       function updatePageSeo(item) {
-        const origin = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://www.homeremediesworld.com';
-        const canonicalUrl = origin + window.location.pathname + '?id=' + encodeURIComponent(item.id);
+        const origin = 'https://www.homeremediesworld.com';
+        const canonicalUrl = origin + '/condition.html?id=' + encodeURIComponent(item.id);
         const isRed = item.tier === 'RED';
         const titleStr = isRed
-          ? item.hindi + ' (' + item.english + ') — Doctor Info | HomeRemediesWorld.com'
+          ? item.english + ' (' + item.hindi + ') — Medical Warning & Care Info | HomeRemediesWorld.com'
           : (currentLang === 'en'
             ? item.english + ' (' + item.hindi + ') Home Remedies — 10+ Countries | HomeRemediesWorld.com'
             : item.hindi + ' (' + item.english + ') Ke Gharelu Nuskhe — 10+ Desh | HomeRemediesWorld.com');
         const c0 = (item.countries && item.countries[0]) ? item.countries[0].remedy : 'paramparik dekhbhal';
         const descStr = isRed
-          ? 'Gambhir sthiti: ' + item.hindi + ' (' + item.english + ') ke liye koi gharelu nuskha nahi hai. Turant doctor ke paas jayein.'
+          ? 'Medical awareness for ' + item.english + ' (' + item.hindi + '): warning signs, what not to do, and when to seek emergency doctor care.'
           : (currentLang === 'en'
-            ? 'Traditional remedies for ' + item.english + ' (' + item.hindi + ') across 10+ countries including ' + c0 + ', plus acupressure and mudra links.'
+            ? 'Traditional remedies for ' + item.english + ' (' + item.hindi + ') across 10+ countries including ' + c0 + ', plus acupressure and yoga mudra guides.'
             : item.hindi + ' (' + item.english + ') ke liye duniya ke 10+ deshon ki parampara jaise ' + c0 + ', acupressure aur hast mudra dekhein.');
 
-        const canonEl = document.getElementById('canonicalTag');
+        document.title = titleStr;
+        const robotsEl = document.getElementById('robotsMeta');
+        if (robotsEl) robotsEl.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1');
+
+        let canonEl = document.getElementById('canonicalTag');
+        if (!canonEl) {
+          canonEl = document.createElement('link');
+          canonEl.id = 'canonicalTag';
+          canonEl.rel = 'canonical';
+          document.head.appendChild(canonEl);
+        }
         const descEl = document.getElementById('metaDescription');
         const ogTitleEl = document.getElementById('ogTitle');
         const ogDescEl = document.getElementById('ogDescription');
@@ -1450,7 +1491,7 @@
         const twTitleEl = document.getElementById('twitterTitle');
         const twDescEl = document.getElementById('twitterDescription');
 
-        if (canonEl) canonEl.setAttribute('href', canonicalUrl);
+        canonEl.setAttribute('href', canonicalUrl);
         if (descEl) descEl.setAttribute('content', descStr);
         if (ogTitleEl) ogTitleEl.setAttribute('content', titleStr);
         if (ogDescEl) ogDescEl.setAttribute('content', descStr);

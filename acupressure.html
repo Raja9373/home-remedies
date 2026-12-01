@@ -12,19 +12,36 @@
   <meta property="og:image" content="https://www.homeremediesworld.com/favicon-1024.png" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9048615701580913"
      crossorigin="anonymous"></script>
-  <title>Acupressure Point — HomeRemediesWorld.com</title>
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <title>Acupressure Point Guide — HomeRemediesWorld.com</title>
+  <meta id="robotsMeta" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="keywords" content="acupressure points, acupressure point location, pressure points for headache cold digestion sleep, traditional acupressure guide" />
-  <meta id="metaDescription" name="description" content="Duniya Ki Parampara, Duniya Ke Liye. Traditional acupressure point guide." />
-  <meta id="ogTitle" property="og:title" content="Acupressure Point — HomeRemediesWorld.com" />
-  <meta id="ogDescription" property="og:description" content="Duniya Ki Parampara, Duniya Ke Liye. Traditional acupressure point guide." />
+  <meta id="metaDescription" name="description" content="Traditional acupressure point location, step-by-step technique, duration, and precautions on HomeRemediesWorld.com." />
+  <meta id="ogTitle" property="og:title" content="Acupressure Point Guide — HomeRemediesWorld.com" />
+  <meta id="ogDescription" property="og:description" content="Traditional acupressure point location, step-by-step technique, duration, and precautions on HomeRemediesWorld.com." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="HomeRemediesWorld.com" />
-  <meta id="ogUrl" property="og:url" content="https://www.homeremediesworld.com/acupressure.html" />
+  <meta id="ogUrl" property="og:url" content="" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="twitterTitle" name="twitter:title" content="Acupressure Point — HomeRemediesWorld.com" />
-  <meta id="twitterDescription" name="twitter:description" content="Duniya Ki Parampara, Duniya Ke Liye. Traditional acupressure point guide." />
-  <link id="canonicalTag" rel="canonical" href="https://www.homeremediesworld.com/acupressure.html" />
+  <meta id="twitterTitle" name="twitter:title" content="Acupressure Point Guide — HomeRemediesWorld.com" />
+  <meta id="twitterDescription" name="twitter:description" content="Traditional acupressure point location, step-by-step technique, duration, and precautions on HomeRemediesWorld.com." />
+  <script>
+    (function () {
+      var id = (new URLSearchParams(window.location.search).get('id') || '').trim().toLowerCase();
+      var robotsEl = document.getElementById('robotsMeta');
+      if (!id) {
+        if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
+        return;
+      }
+      var canonical = 'https://www.homeremediesworld.com/acupressure.html?id=' + encodeURIComponent(id);
+      var link = document.createElement('link');
+      link.id = 'canonicalTag';
+      link.rel = 'canonical';
+      link.href = canonical;
+      document.head.appendChild(link);
+      var ogUrl = document.getElementById('ogUrl');
+      if (ogUrl) ogUrl.setAttribute('content', canonical);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -983,6 +1000,10 @@
 
       function renderNotFound() {
         document.title = 'Acupressure Page Not Found — HomeRemediesWorld.com';
+        const robotsEl = document.getElementById('robotsMeta');
+        if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
+        const canonEl = document.getElementById('canonicalTag');
+        if (canonEl && canonEl.parentNode) canonEl.parentNode.removeChild(canonEl);
         pageRoot.innerHTML =
           '<section class="main-section"><div class="container">' +
             '<div class="info-box">' +
@@ -1261,25 +1282,45 @@
       }
 
       function updatePageSeo(entry, isCatalog) {
-        const origin = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://www.homeremediesworld.com';
-        const canonicalUrl = origin + window.location.pathname + '?id=' + encodeURIComponent(entry.id);
+        const origin = 'https://www.homeremediesworld.com';
         const isRed = entry.tier === 'RED';
+        const catalogList = Array.isArray(window.ACUPRESSURE_CATALOG) ? window.ACUPRESSURE_CATALOG : [];
+        const matchedCatalog = !isCatalog && entry.pointKey
+          ? catalogList.find(function (c) { return c.id === entry.pointKey || c.pointKey === entry.pointKey; })
+          : null;
+        const canonicalId = isCatalog
+          ? entry.id
+          : (matchedCatalog ? matchedCatalog.id : entry.id);
+        const canonicalUrl = origin + '/acupressure.html?id=' + encodeURIComponent(canonicalId);
+
         const titleStr = isRed
           ? entry.hindi + ' (' + entry.english + ') — Doctor Info | HomeRemediesWorld.com'
           : (isCatalog
-            ? entry.hindi + ' (' + entry.meridian + ' Point) — For ' + entry.for + ' | HomeRemediesWorld.com'
+            ? entry.hindi + ' (' + entry.english + ') — Acupressure Guide | HomeRemediesWorld.com'
             : (currentLang === 'en'
               ? entry.english + ' Acupressure Point (' + entry.pointName + ') | HomeRemediesWorld.com'
               : entry.hindi + ' Ka Acupressure Point (' + entry.pointName + ') | HomeRemediesWorld.com'));
         const descStr = isRed
           ? 'Gambhir sthiti: ' + entry.hindi + ' (' + entry.english + ') me koi acupressure point nahi dabaya jata hai. Turant doctor ke paas jayein.'
           : (isCatalog
-            ? entry.hindi + ' (' + entry.english + ') — For: ' + entry.for + '. ' + entry.pointLocation
+            ? entry.hindi + ' (' + entry.english + ') — For: ' + entry.for + '. Location: ' + entry.pointLocation
             : (currentLang === 'en'
               ? 'Traditional acupressure guide for ' + entry.english + ': ' + entry.pointName + ' — ' + entry.pointLocation + '.'
               : entry.hindi + ' (' + entry.english + ') ke liye paramparik acupressure point ' + entry.pointName + ' — ' + entry.pointLocation + '.'));
 
-        const canonEl = document.getElementById('canonicalTag');
+        document.title = titleStr;
+        const robotsEl = document.getElementById('robotsMeta');
+        if (robotsEl) {
+          robotsEl.setAttribute('content', (!isCatalog && isRed) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+        }
+
+        let canonEl = document.getElementById('canonicalTag');
+        if (!canonEl) {
+          canonEl = document.createElement('link');
+          canonEl.id = 'canonicalTag';
+          canonEl.rel = 'canonical';
+          document.head.appendChild(canonEl);
+        }
         const descEl = document.getElementById('metaDescription');
         const ogTitleEl = document.getElementById('ogTitle');
         const ogDescEl = document.getElementById('ogDescription');
@@ -1287,7 +1328,7 @@
         const twTitleEl = document.getElementById('twitterTitle');
         const twDescEl = document.getElementById('twitterDescription');
 
-        if (canonEl) canonEl.setAttribute('href', canonicalUrl);
+        canonEl.setAttribute('href', canonicalUrl);
         if (descEl) descEl.setAttribute('content', descStr);
         if (ogTitleEl) ogTitleEl.setAttribute('content', titleStr);
         if (ogDescEl) ogDescEl.setAttribute('content', descStr);
@@ -1302,12 +1343,28 @@
           ldEl.type = 'application/ld+json';
           document.head.appendChild(ldEl);
         }
+        const steps = Array.isArray(entry.howTo) ? entry.howTo.map(function (s, idx) {
+          return { '@type': 'HowToStep', position: idx + 1, text: s };
+        }) : [];
         ldEl.textContent = JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: titleStr,
-          description: descStr,
-          url: canonicalUrl
+          '@graph': [
+            {
+              '@type': steps.length ? 'HowTo' : 'WebPage',
+              name: titleStr,
+              description: descStr,
+              url: canonicalUrl,
+              step: steps.length ? steps : undefined
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+                { '@type': 'ListItem', position: 2, name: 'All 60 Acupressure Points', item: origin + '/all-points.html' },
+                { '@type': 'ListItem', position: 3, name: entry.pointName || entry.hindi, item: canonicalUrl }
+              ]
+            }
+          ]
         });
       }
 

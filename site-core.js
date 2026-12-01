@@ -1892,8 +1892,21 @@
     supportedCountriesCount: Object.keys(ALL_249_COUNTRY_LANG).length
   };
 
+  function isSearchCrawler() {
+    try {
+      var ua = (navigator.userAgent || '').toLowerCase();
+      return /googlebot|adsbot-google|mediapartners-google|apis-google|google-inspectiontool|bingbot|slurp|duckduckbot|baiduspider|yandexbot|applebot|facebookexternalhit|twitterbot|linkedinbot|semrushbot|ahrefsbot/.test(ua);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function boot() {
     syncDynamicFreshness();
+    if (isSearchCrawler()) {
+      ensureLanguageDropdown();
+      return;
+    }
     initAutoUpdate();
     initGeoLocalization();
     observeDynamicContent();
