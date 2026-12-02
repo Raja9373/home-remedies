@@ -1,4 +1,33 @@
 {
+  "rewrites": [
+    {
+      "source": "/condition.html",
+      "has": [{ "type": "query", "key": "id", "value": "(?<id>[a-z0-9-]+)" }],
+      "destination": "/prerender/condition/:id.html"
+    },
+    {
+      "source": "/condition.html",
+      "destination": "/templates/condition.html"
+    },
+    {
+      "source": "/acupressure.html",
+      "has": [{ "type": "query", "key": "id", "value": "(?<id>[a-z0-9-]+)" }],
+      "destination": "/prerender/acupressure/:id.html"
+    },
+    {
+      "source": "/acupressure.html",
+      "destination": "/templates/acupressure.html"
+    },
+    {
+      "source": "/mudra.html",
+      "has": [{ "type": "query", "key": "id", "value": "(?<id>[a-z0-9-]+)" }],
+      "destination": "/prerender/mudra/:id.html"
+    },
+    {
+      "source": "/mudra.html",
+      "destination": "/templates/mudra.html"
+    }
+  ],
   "headers": [
     {
       "source": "/version.json",

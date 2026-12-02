@@ -1285,8 +1285,9 @@
         const origin = 'https://www.homeremediesworld.com';
         const isRed = entry.tier === 'RED';
         const catalogList = Array.isArray(window.ACUPRESSURE_CATALOG) ? window.ACUPRESSURE_CATALOG : [];
-        const matchedCatalog = !isCatalog && entry.pointKey
-          ? catalogList.find(function (c) { return c.id === entry.pointKey || c.pointKey === entry.pointKey; })
+        const normPointKey = String(entry.pointKey || '').replace(/_/g, '-');
+        const matchedCatalog = !isCatalog && normPointKey
+          ? catalogList.find(function (c) { return c.id === normPointKey || String(c.pointKey || '').replace(/_/g, '-') === normPointKey; })
           : null;
         const canonicalId = isCatalog
           ? entry.id

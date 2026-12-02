@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
+import {prerenderStaticPages} from './scripts/prerender';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -102,6 +103,9 @@ export default defineConfig(() => {
             );
             fs.writeFileSync(distSitemapPath, smContent);
           }
+
+          // Statically pre-render all 720 conditions, 780 acupressure, 762 mudra pages & directories
+          prerenderStaticPages(rootDir, distDir);
         },
       },
     ],

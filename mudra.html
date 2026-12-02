@@ -1336,8 +1336,11 @@
         const origin = 'https://www.homeremediesworld.com';
         const isRed = entry.tier === 'RED';
         const catalogList = Array.isArray(window.MUDRA_CATALOG) ? window.MUDRA_CATALOG : [];
-        const matchedCatalog = !isCatalog && entry.mudraKey
-          ? catalogList.find(function (c) { return c.id === entry.mudraKey || c.mudraKey === entry.mudraKey; })
+        const MUDRA_ALIASES = { 'abhaya-dhyana': 'dhyana', jal: 'varun' };
+        const rawMudraKey = String(entry.mudraKey || '').replace(/_/g, '-');
+        const normMudraKey = MUDRA_ALIASES[rawMudraKey] || rawMudraKey;
+        const matchedCatalog = !isCatalog && normMudraKey
+          ? catalogList.find(function (c) { return c.id === normMudraKey || String(c.mudraKey || '').replace(/_/g, '-') === normMudraKey; })
           : null;
         const canonicalId = isCatalog
           ? entry.id

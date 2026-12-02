@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /prerender/
+Disallow: /templates/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /prerender/
+Disallow: /templates/
 
 User-agent: Mediapartners-Google
 Allow: /
